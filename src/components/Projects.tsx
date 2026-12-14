@@ -1,29 +1,31 @@
 import Image from "next/image";
-import { site, type Project } from "@/content/site";
+import type { Project, Site } from "@/content";
 import { ExternalIcon, GithubIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-export function Projects() {
+export function Projects({ site }: { site: Site }) {
+  const { ui } = site;
   const github = site.socials.find((s) => s.icon === "github");
 
   return (
     <Section
       id="projetos"
-      title="Projetos"
+      title={ui.projects.title}
       subtitle={
         <>
-          Alguns sistemas que construí no trabalho.
+          {ui.projects.subtitle}
           {github ? (
             <>
-              {" "}Projetos pessoais ficam no{" "}
+              {" "}
+              {ui.projects.githubLead}{" "}
               <a
                 href={github.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-accent-deep underline underline-offset-4"
               >
-                meu GitHub
+                {ui.projects.githubLink}
               </a>
               .
             </>
@@ -35,7 +37,7 @@ export function Projects() {
         {site.projects.map((project, i) => (
           <li key={project.name} className={i === 0 ? "sm:col-span-2" : undefined}>
             <Reveal delay={(i % 2) * 80} className="h-full">
-              <ProjectCard project={project} featured={i === 0} />
+              <ProjectCard project={project} featured={i === 0} ui={ui} />
             </Reveal>
           </li>
         ))}
@@ -44,14 +46,14 @@ export function Projects() {
   );
 }
 
-function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
+function ProjectCard({ project, featured, ui }: { project: Project; featured: boolean; ui: Site["ui"] }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-line/70 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/5">
       {project.image ? (
         <div className={`relative overflow-hidden bg-surface-strong ${featured ? "h-48 sm:h-64" : "h-40"}`}>
           <Image
             src={project.image}
-            alt={`Captura de tela do ${project.name}`}
+            alt={ui.projects.screenshotAlt(project.name)}
             fill
             sizes="(min-width: 640px) 700px, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -68,7 +70,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
         <h3 className="text-lg font-semibold transition-colors group-hover:text-accent-deep">{project.name}</h3>
         <p className="mt-2 flex-1 leading-7 text-ink/80">{project.description}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label={ui.technologies}>
           {project.tags.map((tag) => (
             <li key={tag} className="rounded-full bg-paper px-2.5 py-0.5 font-mono text-xs text-muted ring-1 ring-line/70">
               {tag}
@@ -85,7 +87,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-ink/75 transition-colors hover:text-accent-deep"
               >
-                <GithubIcon width={16} height={16} /> Código
+                <GithubIcon width={16} height={16} /> {ui.projects.code}
               </a>
             ) : null}
             {project.live ? (
@@ -95,7 +97,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-ink/75 transition-colors hover:text-accent-deep"
               >
-                <ExternalIcon width={16} height={16} /> Ver online
+                <ExternalIcon width={16} height={16} /> {ui.projects.live}
               </a>
             ) : null}
           </div>

@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { site } from "@/content/site";
+import type { Site } from "@/content";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-export function Experience() {
+export function Experience({ site }: { site: Site }) {
   return (
-    <Section id="experiencia" title="Experiência" subtitle="Por onde passei e o que construí.">
+    <Section id="experiencia" title={site.ui.experience.title} subtitle={site.ui.experience.subtitle}>
       <ol className="relative ml-1.5 border-l border-line">
         {site.experience.map((job, i) => (
           <li key={job.company} className="relative pb-10 pl-8 last:pb-0">
@@ -29,7 +29,7 @@ export function Experience() {
               </div>
 
               {job.skills?.length ? (
-                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={site.ui.technologies}>
                   {job.skills.map((skill) => (
                     <li
                       key={skill}

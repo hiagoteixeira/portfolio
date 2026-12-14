@@ -1,5 +1,5 @@
 import type { SVGProps } from "react";
-import type { SocialIcon } from "@/content/site";
+import type { SocialIcon } from "@/content/types";
 
 type IconProps = SVGProps<SVGSVGElement>;
 

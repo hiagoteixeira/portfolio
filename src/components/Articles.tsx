@@ -1,16 +1,22 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content";
+import { htmlLang } from "@/i18n/config";
 import { ArrowRightIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-const dateFormat = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
-
-/** Só aparece quando há artigos em content/site.ts. */
-export function Articles() {
+/** Só aparece quando há artigos em content/pt.ts / content/en.ts. */
+export function Articles({ site }: { site: Site }) {
   if (site.articles.length === 0) return null;
 
+  const dateFormat = new Intl.DateTimeFormat(htmlLang[site.locale], {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
   return (
-    <Section id="artigos" title="Artigos" subtitle="Compartilhando o que aprendo pelo caminho.">
+    <Section id="artigos" title={site.ui.articles.title} subtitle={site.ui.articles.subtitle}>
       <ul className="divide-y divide-line/70">
         {site.articles.map((article, i) => (
           <li key={article.href}>

@@ -1,64 +1,17 @@
 /**
- * Todo o conteúdo do site fica aqui.
- * Edite este arquivo para trocar textos, links, projetos e experiências —
- * os componentes só leem estes dados.
+ * Conteúdo do site em português.
+ * Edite este arquivo para trocar textos, projetos e experiências —
+ * os componentes só leem estes dados. A versão em inglês fica em en.ts.
  */
+import { shared } from "./shared";
+import type { Site } from "./types";
 
-export type SocialIcon = "github" | "linkedin" | "instagram" | "mail" | "youtube" | "x";
-
-export type Social = {
-  label: string;
-  href: string;
-  icon: SocialIcon;
-};
-
-export type Project = {
-  name: string;
-  description: string;
-  tags: string[];
-  /** Onde o projeto foi feito (ex.: nome da empresa). Opcional. */
-  context?: string;
-  /** Caminho de uma imagem em /public (ex.: "/images/projeto.png"). Opcional. */
-  image?: string;
-  repo?: string;
-  live?: string;
-};
-
-export type Article = {
-  title: string;
-  summary: string;
-  /** Formato AAAA-MM-DD */
-  date: string;
-  href: string;
-};
-
-export type Role = {
-  title: string;
-  period: string;
-  bullets: string[];
-};
-
-export type Experience = {
-  company: string;
-  /** Caminho de um logo em /public. Opcional. */
-  logo?: string;
-  location?: string;
-  skills?: string[];
-  roles: Role[];
-};
-
-export const site = {
-  name: "Hiago Teixeira",
-  firstName: "Hiago",
+export const pt: Site = {
+  ...shared,
+  locale: "pt",
   role: "Desenvolvedor Full Stack",
   location: "Lajinha - MG",
-  url: "https://seu-dominio.com", // TODO: domínio final (usado em SEO)
-  /** Foto do topo. Sem foto, mostra as iniciais. */
-  avatar: "/images/perfil.jpg" as string | undefined,
-  /** Foto da seção "Sobre mim". Deixe undefined para esconder. */
-  aboutPhoto: "/images/sobre.jpg" as string | undefined,
 
-  /** Aparece como "pílula" no topo do hero. Deixe "" para esconder. */
   status: "Aberto a novas oportunidades",
 
   headline: [
@@ -66,42 +19,9 @@ export const site = {
     "Construo APIs REST, integrações com WhatsApp, laboratórios e provedores externos, e ajudo a estabilizar sistemas legados.",
   ],
 
-  email: "hiago.lst@gmail.com",
-
-  socials: [
-    { label: "GitHub", href: "https://github.com/hiagoteixeira", icon: "github" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/hiagoteixeira/", icon: "linkedin" },
-    // TODO: descomentar quando for divulgar o Instagram
-    // { label: "Instagram", href: "https://www.instagram.com/seu-usuario", icon: "instagram" },
-  ] satisfies Social[] as Social[],
-
   about: [
     "Sou desenvolvedor Full Stack há mais de 5 anos, sempre em times remotos e ágeis (Scrum/Kanban), lado a lado com Produto e Suporte. Meu foco é o back-end com PHP e Laravel em aplicações de produção, mas também trabalho com Node.js, Python e Java, e com front-end em Blade, React e Vue.",
     "Gosto de pegar sistemas difíceis — legados instáveis, integrações com terceiros, processos manuais — e transformá-los em algo confiável e fácil de manter. Hoje uso o Claude Code como principal ferramenta no dia a dia, e já usei Cursor, GitHub Copilot e Google Antigravity.",
-  ],
-
-  skills: [
-    "PHP",
-    "Laravel",
-    "APIs REST",
-    "Node.js",
-    "Nest.js",
-    "Adonis",
-    "Python",
-    "Java",
-    "Spring Boot",
-    "JavaScript",
-    "React",
-    "Vue",
-    "Blade",
-    "jQuery",
-    "MySQL",
-    "PostgreSQL",
-    "Docker",
-    "AWS",
-    "CI/CD",
-    "PHPUnit",
-    "Cypress",
   ],
 
   education: [
@@ -114,10 +34,9 @@ export const site = {
 
   languages: ["Inglês intermediário (comunicação e compreensão de conversas)"],
 
-  /** Deixe a lista vazia para esconder o card "O que estou estudando agora". */
   studying: {
     intro: "O que estou estudando agora:",
-    items: [] as string[], // TODO: ex.: "Arquitetura de software", "IA aplicada a produtos"
+    items: [], // TODO: ex.: "Arquitetura de software", "IA aplicada a produtos"
   },
 
   projects: [
@@ -155,10 +74,9 @@ export const site = {
         "API em Python que processa dados financeiros e gera relatórios como a DRE para o sistema legado, que a consome via REST. Os clientes também podem pedir os relatórios pelo WhatsApp.",
       tags: ["Python", "APIs REST", "WhatsApp"],
     },
-  ] satisfies Project[] as Project[],
+  ],
 
-  /** Deixe a lista vazia para esconder a seção de artigos. */
-  articles: [] as Article[],
+  articles: [],
 
   experience: [
     {
@@ -228,7 +146,37 @@ export const site = {
         },
       ],
     },
-  ] satisfies Experience[] as Experience[],
-};
+  ],
 
-export type Site = typeof site;
+  ui: {
+    skipLink: "Pular para o conteúdo",
+    nav: { projects: "Projetos", experience: "Experiência", about: "Sobre", contact: "Contato" },
+    navLabel: "Seções",
+    backToTop: "Voltar ao início",
+    theme: { label: "Alternar tema claro/escuro", title: "Alternar tema" },
+    language: {
+      label: "Idioma",
+      switchTo: { pt: "Ver em português", en: "View in English" },
+    },
+    hero: { greeting: "Olá, eu sou o", cta: "Fale comigo" },
+    photoAlt: (name) => `Foto de ${name}`,
+    technologies: "Tecnologias",
+    projects: {
+      title: "Projetos",
+      subtitle: "Alguns sistemas que construí no trabalho.",
+      githubLead: "Projetos pessoais ficam no",
+      githubLink: "meu GitHub",
+      code: "Código",
+      live: "Ver online",
+      screenshotAlt: (project) => `Captura de tela do ${project}`,
+    },
+    experience: { title: "Experiência", subtitle: "Por onde passei e o que construí." },
+    articles: { title: "Artigos", subtitle: "Compartilhando o que aprendo pelo caminho." },
+    about: { title: "Sobre mim", tools: "Ferramentas do dia a dia", education: "Formação", languages: "Idiomas" },
+    contact: {
+      title: "Vamos conversar?",
+      text: "Seja uma vaga, um projeto ou só para trocar uma ideia — minha caixa de entrada está aberta.",
+    },
+    footer: (name) => `Feito por ${name} com Next.js e Tailwind CSS.`,
+  },
+};

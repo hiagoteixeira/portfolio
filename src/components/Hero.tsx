@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { site } from "@/content/site";
+import type { Site } from "@/content";
 import { initials } from "./Header";
 import { SocialGlyph } from "./Icons";
 import { Reveal } from "./Reveal";
 
-export function Hero() {
+export function Hero({ site }: { site: Site }) {
   return (
     <section id="inicio" className="scroll-mt-24 pt-14 pb-10 sm:pt-20">
       <Reveal>
@@ -21,7 +21,7 @@ export function Hero() {
             ) : null}
 
             <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Olá, eu sou o
+              {site.ui.hero.greeting}
               <br />
               <span className="text-accent-deep">{site.firstName}</span>
               <span className="ml-2 inline-block origin-[70%_70%] motion-safe:animate-[wave_2.4s_ease-in-out_1]">
@@ -34,7 +34,7 @@ export function Hero() {
             </p>
           </div>
 
-          <Avatar />
+          <Avatar site={site} />
         </div>
       </Reveal>
 
@@ -52,7 +52,7 @@ export function Hero() {
             href={`mailto:${site.email}`}
             className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            Fale comigo
+            {site.ui.hero.cta}
           </a>
           {site.socials.map((social) => (
             <a
@@ -73,14 +73,14 @@ export function Hero() {
   );
 }
 
-function Avatar() {
+function Avatar({ site }: { site: Site }) {
   const frame =
     "relative h-28 w-28 shrink-0 overflow-hidden rounded-3xl ring-1 ring-line shadow-[6px_6px_0_0_var(--accent)] sm:h-36 sm:w-36";
 
   if (site.avatar) {
     return (
       <div className={frame}>
-        <Image src={site.avatar} alt={`Foto de ${site.name}`} fill sizes="144px" className="object-cover" priority />
+        <Image src={site.avatar} alt={site.ui.photoAlt(site.name)} fill sizes="144px" className="object-cover" priority />
       </div>
     );
   }

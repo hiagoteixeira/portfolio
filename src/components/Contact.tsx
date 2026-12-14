@@ -1,8 +1,8 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content";
 import { MailIcon, SocialGlyph } from "./Icons";
 import { Reveal } from "./Reveal";
 
-export function Contact() {
+export function Contact({ site }: { site: Site }) {
   return (
     <section id="contato" aria-labelledby="contato-title" className="scroll-mt-24 py-14 sm:py-16">
       <Reveal>
@@ -12,10 +12,10 @@ export function Contact() {
             className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/30 blur-3xl"
           />
           <h2 id="contato-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Vamos conversar?
+            {site.ui.contact.title}
           </h2>
           <p className="mt-3 max-w-md leading-7 text-paper/80">
-            Seja uma vaga, um projeto ou só para trocar uma ideia — minha caixa de entrada está aberta.
+            {site.ui.contact.text}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
