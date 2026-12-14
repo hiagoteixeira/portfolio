@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta: papel quente + tinta azul-marinho + âmbar. Troque aqui para mudar o site inteiro. */
+:root {
+  --paper: #faf8f4;
+  --surface: #f2ede4;
+  --surface-strong: #e6dfd2;
+  --ink: #22304a;
+  --muted: #657184;
+  --line: #d9d1c3;
+  --accent: #ec9a45;
+  --accent-deep: #a24e35;
+}
+
+.dark {
+  --paper: #121a24;
+  --surface: #1a2431;
+  --surface-strong: #233041;
+  --ink: #f2eee7;
+  --muted: #9ba6b5;
+  --line: #2b394b;
+  --accent: #f4ab5e;
+  --accent-deep: #f4ab5e;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #1b2430;
+}
+
+/* Animação de entrada ao rolar (ver components/Reveal.tsx).
+   Só esconde o conteúdo quando há JS, para o site funcionar sem ele. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
